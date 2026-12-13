@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="ru" data-type="place" data-performance="full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9f6">
+  <meta name="page-type" content="place">
+  <meta name="site-kind" content="other">
+  <meta name="page-kind" content="place">
+  <meta name="description" content="Кофейня «Сакура». Классика, авторские рецепты и холодный кофе. Найдите напиток под своё время дня.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Сакура — кофейня">
+  <meta property="og:description" content="Классика, авторские рецепты и холодный кофе.">
+  <meta property="og:image" content="assets/sakura-canopy.webp">
+  <title>Сакура — кофейня</title>
+  <link rel="icon" href="assets/blossom.svg" type="image/svg+xml">
+  <script>
+    (() => {
+      let preference;
+      try { preference = localStorage.getItem("sakura-performance"); } catch {}
+      const connection = navigator.connection;
+      const lowBandwidth = connection?.saveData || ["slow-2g", "2g"].includes(connection?.effectiveType);
+      const phone = matchMedia("(max-width: 900px) and (any-pointer: coarse)").matches;
+      const limitedHardware = (navigator.deviceMemory || Infinity) <= 4 ||
+        (navigator.hardwareConcurrency || Infinity) <= 4;
+      const automatic = lowBandwidth || (phone && limitedHardware) ? "lite" : "full";
+      document.documentElement.dataset.performance =
+        preference === "lite" || preference === "full" ? preference : automatic;
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-flower" viewBox="0 0 32 32">
+      <g fill="currentColor">
+        <path id="flower-petal" d="M16 15.6c-3.7-2.3-5.8-6-4.7-9 1-2.6 3.6-2.6 4.7-.7 1.1-1.9 3.7-1.9 4.7.7 1.1 3-1 6.7-4.7 9Z"/>
+        <use href="#flower-petal" transform="rotate(72 16 16)"/>
+        <use href="#flower-petal" transform="rotate(144 16 16)"/>
+        <use href="#flower-petal" transform="rotate(216 16 16)"/>
+        <use href="#flower-petal" transform="rotate(288 16 16)"/>
+      </g>
+      <circle cx="16" cy="16" r="1.6" fill="#fff3ef"/>
+    </symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24">
+      <path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="12" cy="10" r="2.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="icon-diagonal" viewBox="0 0 24 24">
+      <path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-down" viewBox="0 0 24 24">
+      <path d="M12 5v14m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.55"/>
+      <path d="M12 7.8v4.6l3 1.9" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24">
+      <path d="M9 6v12m6-12v12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24">
+      <path d="m9 6 9 6-9 6Z" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="m7 7 10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#menu">Перейти к меню</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" aria-label="Сакура, главная">
+        <svg aria-hidden="true"><use href="#icon-flower"/></svg>
+        <span>Сакура</span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#home" aria-current="location">Главная</a>
+        <a href="#menu">Меню</a>
+      </nav>
+      <div class="header-actions">
+        <button class="motion-control" type="button" aria-label="Пауза лепестков" aria-pressed="false" title="Приостановить падение лепестков" hidden>
+          <svg aria-hidden="true"><use href="#icon-pause"/></svg>
+        </button>
+        <a class="address-link" href="#visit"><svg aria-hidden="true"><use href="#icon-pin"/></svg>Где мы</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="petal-stream" aria-hidden="true">
+    <i style="--x: 4%; --size: 17px; --time: 17s; --delay: -2s; --drift: 45px"></i>
+    <i style="--x: 11%; --size: 11px; --time: 22s; --delay: -12s; --drift: -32px"></i>
+    <i style="--x: 16%; --size: 21px; --time: 20s; --delay: -17s; --drift: 63px"></i>
+    <i style="--x: 24%; --size: 13px; --time: 15s; --delay: -7s; --drift: -30px"></i>
+    <i style="--x: 30%; --size: 24px; --time: 24s; --delay: -6s; --drift: 55px"></i>
+    <i style="--x: 36%; --size: 15px; --time: 19s; --delay: -11s; --drift: 78px"></i>
+    <i style="--x: 43%; --size: 10px; --time: 17s; --delay: -14s; --drift: -38px"></i>
+    <i style="--x: 48%; --size: 19px; --time: 21s; --delay: -9s; --drift: 38px"></i>
+    <i style="--x: 54%; --size: 17px; --time: 15s; --delay: -10s; --drift: 100px"></i>
+    <i style="--x: 60%; --size: 11px; --time: 17s; --delay: -1s; --drift: 69px"></i>
+    <i style="--x: 65%; --size: 23px; --time: 21s; --delay: -8s; --drift: 78px"></i>
+    <i style="--x: 70%; --size: 15px; --time: 16s; --delay: -6s; --drift: -56px"></i>
+    <i style="--x: 75%; --size: 23px; --time: 19s; --delay: -14s; --drift: 32px"></i>
+    <i style="--x: 81%; --size: 14px; --time: 23s; --delay: -11s; --drift: -85px"></i>
+    <i style="--x: 87%; --size: 24px; --time: 18s; --delay: -4s; --drift: -46px"></i>
+    <i style="--x: 93%; --size: 15px; --time: 19s; --delay: -13s; --drift: 42px"></i>
+    <i style="--x: 97%; --size: 10px; --time: 14s; --delay: -9s; --drift: -67px"></i>
+  </div>
+
+  <main>
+    <section class="hero-scene" id="home" aria-labelledby="hero-title">
+      <div class="hero-stage">
+        <picture class="hero-backdrop" aria-hidden="true">
+          <source media="(max-width: 690px)" srcset="assets/sakura-canopy-compact.webp 540w, assets/sakura-canopy-mobile.webp 768w"
+            sizes="(orientation: portrait) 75vh, 100vw">
+          <img src="assets/sakura-canopy.webp" width="1536" height="1024" alt="" fetchpriority="high">
+        </picture>
+        <div class="wrap hero-inner">
+          <div class="hero-copy hero-glass" data-enter>
+            <div class="hero-panels">
+              <div class="hero-intro">
+                <p class="eyebrow"><span></span> Кофейня</p>
+                <h1 id="hero-title">Сакура</h1>
+                <p class="hero-tagline">Кофе в цвету</p>
+                <p class="hero-description">От первого эспрессо до латте с&nbsp;сакурой. Найдите свой повод для чашки кофе.</p>
+              </div>
+            </div>
+            <div class="hero-glass-footer">
+              <a class="button" href="#menu">Смотреть меню <svg aria-hidden="true"><use href="#icon-diagonal"/></svg></a>
+              <div class="quote-progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            </div>
+          </div>
+          <div class="hero-product">
+            <span class="cup-halo" aria-hidden="true"></span>
+            <span class="cup-ground" aria-hidden="true"></span>
+            <picture>
+              <source media="(max-width: 690px)" srcset="assets/sakura-cup-compact.webp 290w, assets/sakura-cup-mobile.webp 448w"
+                sizes="(max-height: 640px) 140px, 220px">
+              <img class="hero-cup" src="assets/sakura-cup.webp" width="906" height="1516" alt="Розовый фирменный стакан кофейни «Сакура»" fetchpriority="high">
+            </picture>
+            <canvas class="cup-turntable" width="1" height="1" aria-hidden="true" hidden></canvas>
+          </div>
+        </div>
+        <a class="scroll-link" href="#menu">
+          <span>К меню</span>
+          <svg aria-hidden="true"><use href="#icon-down"/></svg>
+        </a>
+      </div>
+      <div class="hero-quotes still-quotes wrap" aria-label="Фразы кофейни">
+        <figure class="hero-quote" data-quote="1">
+          <span class="quote-mark" aria-hidden="true">«</span>
+          <blockquote>С чашкой кофе утро становится чуть теплее.</blockquote>
+        </figure>
+        <figure class="hero-quote" data-quote="2">
+          <span class="quote-mark" aria-hidden="true">«</span>
+          <blockquote>Первый глоток лучше сделать не спеша.</blockquote>
+        </figure>
+        <figure class="hero-quote" data-quote="3">
+          <span class="quote-mark" aria-hidden="true">«</span>
+          <blockquote>За чашкой кофе разговор всегда идёт чуть дольше.</blockquote>
+        </figure>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu" aria-labelledby="menu-title">
+      <div class="wrap">
+        <header class="section-heading">
+          <div class="section-ornament" aria-hidden="true"><span></span><svg><use href="#icon-flower"/></svg><span></span></div>
+          <h2 id="menu-title">Кофейное меню</h2>
+          <p>Выберите кофе под время дня и настроение.</p>
+        </header>
+        <div class="menu-filters" role="group" aria-label="Виды кофе" hidden>
+          <button type="button" data-filter="all" aria-pressed="true" aria-controls="drink-list">Всё меню <span>15</span></button>
+          <button type="button" data-filter="classic" aria-pressed="false" aria-controls="drink-list">Классика</button>
+          <button type="button" data-filter="signature" aria-pressed="false" aria-controls="drink-list">Авторские</button>
+          <button type="button" data-filter="cold" aria-pressed="false" aria-controls="drink-list">Холодные</button>
+        </div>
+        <p class="sr-only" id="menu-status" role="status" aria-atomic="true"></p>
+        <ul class="drink-grid" id="drink-list">
+          <li class="drink-card" data-nutrition="3 0.0 0.1 0.6" data-category="classic">
+            <div class="drink-picture">
+              <img src="assets/coffee-espresso.webp" data-compact-src="assets/compact/coffee-espresso.webp" srcset="assets/compact/coffee-espresso.webp 176w, assets/coffee-espresso.webp 290w" sizes="(max-width: 525px) 83px, 105px" width="290" height="290" loading="lazy" decoding="async" alt="Эспрессо в розовом стаканчике">
+            </div>
+            <div class="drink-details">
+              <h3>Эспрессо</h3>
+              <p class="drink-meta"><strong data-assumed>160&nbsp;₽</strong><span>35&nbsp;мл</span></p>
+              <p class="drink-note"><svg aria-hidden="true"><use href="#icon-clock"/></svg>Утром, чтобы взбодриться</p>
+              <button class="drink-info" type="button" aria-label="КБЖУ — Эспрессо" aria-haspopup="dialog" aria-controls="drink-nutrition" hidden>
+                КБЖУ <svg aria-hidden="true"><use href="#icon-diagonal"/></svg>
+              </button>
+            </div>
+          </li>
+          <li class="drink-card" data-nutrition="4 0.0 0.1 0.7" data-category="classic">
+            <div class="drink-picture">
+              <img src="assets/coffee-americano.webp" data-compact-src="assets/compact/coffee-americano.webp" srcset="assets/compact/coffee-americano.webp 176w, assets/coffee-americano.webp 290w" sizes="(max-width: 525px) 83px, 105px" width="290" height="290" loading="lazy" decoding="async" alt="Американо в розовом стаканчике">
+            </div>
+            <div class="drink-details">
+              <h3>Американо</h3>
+              <p class="drink-meta"><strong data-assumed>190&nbsp;₽</strong><span>250&nbsp;мл</span></p>
+              <p class="drink-note"><svg aria-hidden="true"><use href="#icon-clock"/></svg>По дороге на работу</p>
+              <button class="drink-info" type="button" aria-label="КБЖУ — Американо" aria-haspopup="dialog" aria-controls="drink-nutrition" hidden>
+                КБЖУ <svg aria-hidden="true"><use href="#icon-diagonal"/></svg>
+              </button>
+            </div>
+          </li>
+          <li class="drink-card" data-nutrition="107 5.4 5.6 8.7" data-category="classic">
+            <div class="drink-picture">
+              <img src="assets/coffee-cappuccino.webp" data-compact-src="assets/compact/coffee-cappuccino.webp" srcset="assets/compact/coffee-cappuccino.webp 176w, assets/coffee-cappuccino.webp 290w" sizes="(max-width: 525px) 83px, 105px" width="290" height="290" loading="lazy" decoding="async" alt="Капучино в розовом стаканчике">
+            </div>
+            <div class="drink-details">
+              <h3>Капучино</h3>
+              <p class="drink-meta"><strong data-assumed>250&nbsp;₽</strong><span>250&nbsp;мл</span></p>
+              <p class="drink-note"><svg aria-hidden="true"><use href="#icon-clock"/></svg>К утренней выпечке</p>
+              <button class="drink-info" type="button" aria-label="КБЖУ — Капучино" aria-haspopup="dialog" aria-controls="drink-nutrition" hidden>
+                КБЖУ <svg aria-hidden="true"><use href="#icon-diagonal"/></svg>
+              </button>
+            </div>
+          </li>
+          <li class="drink-card" data-nutrition="156 7.9 8.2 12.7" data-category="classic">
+            <div class="drink-picture">
+              <img src="assets/coffee-latte.webp" data-compact-src="assets/compact/coffee-latte.webp" srcset="assets/compact/coffee-latte.webp 176w, assets/coffee-latte.webp 290w" sizes="(max-width: 525px) 83px, 105px" width="290" height="290" loading="lazy" decoding="async" alt="Латте в розовом стаканчике">
+            </div>
+            <div class="drink-details">
+              <h3>Латте</h3>
+              <p class="drink-meta"><strong data-assumed>270&nbsp;₽</strong><span>300&nbsp;мл</span></p>
+              <p class="drink-note"><svg aria-hidden="true"><use href="#icon-clock"/></svg>Для неспешного утра</p>
+              <button class="drink-info" type="button" aria-label="КБЖУ — Латте" aria-haspopup="dialog" aria-controls="drink-nutrition" hidden>
+                КБЖУ <svg aria-hidden="true"><use href="#icon-diagonal"/></svg>
+              </button>
+            </div>
+          </li>
+          <li class="drink-card" data-nutrition="91 4.5 4.7 7.7" data-category="classic">
+            <div class="drink-picture">
+              <img src="assets/coffee-flat-white.webp" data-compact-src="assets/compact/coffee-flat-white.webp" srcset="assets/compact/coffee-flat-white.webp 176w, assets/coffee-flat-white.webp 290w" sizes="(max-width: 525px) 83px, 105px" width="290" height="290" loading="lazy" decoding="async" alt="Флэт уайт в розовом стаканчике">
+            </div>
+            <div class="drink-details">
+              <h3>Флэт уайт</h3>
+              <p class="drink-meta"><strong data-assumed>290&nbsp;₽</strong><span>200&nbsp;мл</span></p>
+              <p class="drink-note"><svg aria-hidden="true"><use href="#icon-clock"/></svg>В паузе перед обедом</p>
+              <button class="drink-info" type="button" aria-label="КБЖУ — Флэт уайт" aria-haspopup="dialog" aria-controls="drink-nutrition" hidden>
+                КБЖУ <svg aria-hidden="true"><use href="#icon-diagonal"/></svg>
+              </button>
+            </div>
+          </li>
+          <li class="drink-card" data-nutrition="326 7.6 21.4 26.8" data-category="signature">
+            <div class="drink-picture">
+              <img src="assets/coffee-vanilla-raf.webp" data-compact-src="assets/compact/coffee-vanilla-raf.webp" srcset="assets/compact/coffee-vanilla-raf.webp 176w, assets/coffee-vanilla-raf.webp 290w" sizes="(max-width: 525px) 83px, 105px" width="290" height="290" loading="lazy" decoding="async" alt="Ванильный раф в розовом стаканчике">
+            </div>
+            <div class="drink-details">
+              <h3>Ванильный раф</h3>
+              <p class="drink-meta"><strong data-assumed>310&nbsp;₽</strong><span>300&nbsp;мл</span></p>
+              <p class="drink-note"><svg aria-hidden="true"><use href="#icon-clock"/></svg>Вместо десерта после обеда</p>
+              <button class="drink-info" type="button" aria-label="КБЖУ — Ванильный раф" aria-haspopup="dialog" aria-controls="drink-nutrition" hidden>
+                КБЖУ <svg aria-hidden="true"><use href="#icon-diagonal"/></svg>
+              </button>
+            </div>
+          </li>
+          <li class="drink-card" data-nutrition="229 7.9 8.2 31.6" data-category="signature">
+            <div class="drink-picture">
+              <img src="assets/coffee-sakura-latte.webp" data-compact-src="assets/compact/coffee-sakura-latte.webp" srcset="assets/compact/coffee-sakura-latte.webp 176w, assets/coffee-sakura-latte.webp 290w" sizes="(max-width: 525px) 83px, 105px" width="290" height="290" loading="lazy" decoding="async" alt="Латте «Сакура» в розовом стаканчике">
+            </div>
+            <div class="drink-details">
+              <h3>Латте «Сакура»</h3>
+              <p class="drink-meta"><strong data-assumed>340&nbsp;₽</strong><span>300&nbsp;мл</span></p>
+              <p class="drink-note"><svg aria-hidden="true"><use href="#icon-clock"/></svg>На дневной перерыв</p>
+              <button class="drink-info" type="button" aria-label="КБЖУ — Латте «Сакура»" aria-haspopup="dialog" aria-controls="drink-nutrition" hidden>
+                КБЖУ <svg aria-hidden="true"><use href="#icon-diagonal"/></svg>
+              </button>
+            </div>
+          </li>
+          <li class="drink-card" data-nutrition="230 7.6 8.3 32.1" data-category="signature">
+            <div class="drink-picture">
+              <img src="assets/coffee-salted-caramel.webp" data-compact-src="assets/compact/coffee-salted-caramel.webp" srcset="assets/compact/coffee-salted-caramel.webp 176w, assets/coffee-salted-caramel.webp 290w" sizes="(max-width: 525px) 83px, 105px" width="290" height="290" loading="lazy" decoding="async" alt="Латте с солёной карамелью в розовом стаканчике">
+            </div>
+            <div class="drink-details">
+              <h3>Латте с солёной карамелью</h3>
+              <p class="drink-meta"><strong data-assumed>330&nbsp;₽</strong><span>300&nbsp;мл</span></p>
+              <p class="drink-note"><svg aria-hidden="true"><use href="#icon-clock"/></svg>К полднику</p>
+              <button class="drink-info" type="button" aria-label="КБЖУ — Латте с солёной карамелью" aria-haspopup="dialog" aria-controls="drink-nutrition" hidden>
+                КБЖУ <svg aria-hidden="true"><use href="#icon-diagonal"/></svg>
+              </button>
+            </div>
+          </li>
+          <li class="drink-card" data-nutrition="322 7.7 21.4 26.6" data-category="signature">
+            <div class="drink-picture">
+              <img src="assets/coffee-honey-raf.webp" data-compact-src="assets/compact/coffee-honey-raf.webp" srcset="assets/compact/coffee-honey-raf.webp 176w, assets/coffee-honey-raf.webp 290w" sizes="(max-width: 525px) 83px, 105px" width="290" height="290" loading="lazy" decoding="async" alt="Медовый раф в розовом стаканчике">
+            </div>
+            <div class="drink-details">
+              <h3>Медовый раф</h3>
+              <p class="drink-meta"><strong data-assumed>320&nbsp;₽</strong><span>300&nbsp;мл</span></p>
+              <p class="drink-note"><svg aria-hidden="true"><use href="#icon-clock"/></svg>Днём, когда хочется согреться</p>
+              <button class="drink-info" type="button" aria-label="КБЖУ — Медовый раф" aria-haspopup="dialog" aria-controls="drink-nutrition" hidden>
+                КБЖУ <svg aria-hidden="true"><use href="#icon-diagonal"/></svg>
+              </button>
+            </div>
+          </li>
+          <li class="drink-card" data-nutrition="272 9.9 13.1 30.1" data-category="signature">
+            <div class="drink-picture">
+              <img src="assets/coffee-pistachio-latte.webp" data-compact-src="assets/compact/coffee-pistachio-latte.webp" srcset="assets/compact/coffee-pistachio-latte.webp 176w, assets/coffee-pistachio-latte.webp 290w" sizes="(max-width: 525px) 83px, 105px" width="290" height="290" loading="lazy" decoding="async" alt="Фисташковый латте в розовом стаканчике">
+            </div>
+            <div class="drink-details">
+              <h3>Фисташковый латте</h3>
+              <p class="drink-meta"><strong data-assumed>350&nbsp;₽</strong><span>300&nbsp;мл</span></p>
+              <p class="drink-note"><svg aria-hidden="true"><use href="#icon-clock"/></svg>К неспешному бранчу</p>
+              <button class="drink-info" type="button" aria-label="КБЖУ — Фисташковый латте" aria-haspopup="dialog" aria-controls="drink-nutrition" hidden>
+                КБЖУ <svg aria-hidden="true"><use href="#icon-diagonal"/></svg>
+              </button>
+            </div>
+          </li>
+          <li class="drink-card" data-nutrition="120 6.0 6.3 9.9" data-category="cold">
+            <div class="drink-picture">
+              <img src="assets/coffee-iced-latte.webp" data-compact-src="assets/compact/coffee-iced-latte.webp" srcset="assets/compact/coffee-iced-latte.webp 176w, assets/coffee-iced-latte.webp 290w" sizes="(max-width: 525px) 83px, 105px" width="290" height="290" loading="lazy" decoding="async" alt="Айс-латте в розовом стаканчике">
+            </div>
+            <div class="drink-details">
+              <h3>Айс-латте</h3>
+              <p class="drink-meta"><strong data-assumed>290&nbsp;₽</strong><span>350&nbsp;мл</span></p>
+              <p class="drink-note"><svg aria-hidden="true"><use href="#icon-clock"/></svg>В тёплый полдень</p>
+              <button class="drink-info" type="button" aria-label="КБЖУ — Айс-латте" aria-haspopup="dialog" aria-controls="drink-nutrition" hidden>
+                КБЖУ <svg aria-hidden="true"><use href="#icon-diagonal"/></svg>
+              </button>
+            </div>
+          </li>
+          <li class="drink-card" data-nutrition="2 0.3 0.0 0.0" data-category="cold">
+            <div class="drink-picture">
+              <img src="assets/coffee-cold-brew.webp" data-compact-src="assets/compact/coffee-cold-brew.webp" srcset="assets/compact/coffee-cold-brew.webp 176w, assets/coffee-cold-brew.webp 290w" sizes="(max-width: 525px) 83px, 105px" width="290" height="290" loading="lazy" decoding="async" alt="Колд брю в розовом стаканчике">
+            </div>
+            <div class="drink-details">
+              <h3>Колд брю</h3>
+              <p class="drink-meta"><strong data-assumed>310&nbsp;₽</strong><span>300&nbsp;мл</span></p>
+              <p class="drink-note"><svg aria-hidden="true"><use href="#icon-clock"/></svg>После обеда в жару</p>
+              <button class="drink-info" type="button" aria-label="КБЖУ — Колд брю" aria-haspopup="dialog" aria-controls="drink-nutrition" hidden>
+                КБЖУ <svg aria-hidden="true"><use href="#icon-diagonal"/></svg>
+              </button>
+            </div>
+          </li>
+          <li class="drink-card" data-nutrition="70 0.1 0.1 17.8" data-category="cold">
+            <div class="drink-picture">
+              <img src="assets/coffee-espresso-tonic.webp" data-compact-src="assets/compact/coffee-espresso-tonic.webp" srcset="assets/compact/coffee-espresso-tonic.webp 176w, assets/coffee-espresso-tonic.webp 290w" sizes="(max-width: 525px) 83px, 105px" width="290" height="290" loading="lazy" decoding="async" alt="Эспрессо-тоник в розовом стаканчике">
+            </div>
+            <div class="drink-details">
+              <h3>Эспрессо-тоник</h3>
+              <p class="drink-meta"><strong data-assumed>330&nbsp;₽</strong><span>350&nbsp;мл</span></p>
+              <p class="drink-note"><svg aria-hidden="true"><use href="#icon-clock"/></svg>Днём, когда хочется свежести</p>
+              <button class="drink-info" type="button" aria-label="КБЖУ — Эспрессо-тоник" aria-haspopup="dialog" aria-controls="drink-nutrition" hidden>
+                КБЖУ <svg aria-hidden="true"><use href="#icon-diagonal"/></svg>
+              </button>
+            </div>
+          </li>
+          <li class="drink-card" data-nutrition="180 5.7 5.8 26.6" data-category="cold">
+            <div class="drink-picture">
+              <img src="assets/coffee-iced-cherry.webp" data-compact-src="assets/compact/coffee-iced-cherry.webp" srcset="assets/compact/coffee-iced-cherry.webp 176w, assets/coffee-iced-cherry.webp 290w" sizes="(max-width: 525px) 83px, 105px" width="290" height="290" loading="lazy" decoding="async" alt="Айс-кофе с вишней в розовом стаканчике">
+            </div>
+            <div class="drink-details">
+              <h3>Айс-кофе с вишней</h3>
+              <p class="drink-meta"><strong data-assumed>350&nbsp;₽</strong><span>350&nbsp;мл</span></p>
+              <p class="drink-note"><svg aria-hidden="true"><use href="#icon-clock"/></svg>На дневной прогулке</p>
+              <button class="drink-info" type="button" aria-label="КБЖУ — Айс-кофе с вишней" aria-haspopup="dialog" aria-controls="drink-nutrition" hidden>
+                КБЖУ <svg aria-hidden="true"><use href="#icon-diagonal"/></svg>
+              </button>
+            </div>
+          </li>
+          <li class="drink-card" data-nutrition="103 1.6 0.5 23.5" data-category="cold">
+            <div class="drink-picture">
+              <img src="assets/coffee-bumble.webp" data-compact-src="assets/compact/coffee-bumble.webp" srcset="assets/compact/coffee-bumble.webp 176w, assets/coffee-bumble.webp 290w" sizes="(max-width: 525px) 83px, 105px" width="290" height="290" loading="lazy" decoding="async" alt="Бамбл в розовом стаканчике">
+            </div>
+            <div class="drink-details">
+              <h3>Бамбл</h3>
+              <p class="drink-meta"><strong data-assumed>340&nbsp;₽</strong><span>350&nbsp;мл</span></p>
+              <p class="drink-note"><svg aria-hidden="true"><use href="#icon-clock"/></svg>Вместо сока за поздним завтраком</p>
+              <button class="drink-info" type="button" aria-label="КБЖУ — Бамбл" aria-haspopup="dialog" aria-controls="drink-nutrition" hidden>
+                КБЖУ <svg aria-hidden="true"><use href="#icon-diagonal"/></svg>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="visit-section" id="visit" aria-labelledby="visit-title">
+      <div class="wrap visit-inner">
+        <div class="visit-copy">
+          <p class="eyebrow"><span></span> Как нас найти</p>
+          <h2 id="visit-title">Где мы</h2>
+          <div class="visit-address">
+            <div class="address-icon"><svg aria-hidden="true"><use href="#icon-pin"/></svg></div>
+            <div>
+              <p class="address-label">Адрес кофейни</p>
+              <p class="address-value">Адрес скоро появится</p>
+            </div>
+          </div>
+        </div>
+        <div class="visit-photo">
+          <picture>
+            <source media="(max-width: 690px)" srcset="assets/sakura-interior-mobile.webp">
+            <img src="assets/sakura-interior.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Визуализация интерьера с розовой стойкой и ветками сакуры">
+          </picture>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="nutrition-dialog" id="drink-nutrition" aria-labelledby="nutrition-title" aria-describedby="nutrition-note">
+    <div class="nutrition-panel">
+      <form method="dialog">
+        <button class="nutrition-close" aria-label="Закрыть КБЖУ" autofocus>
+          <svg aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+      </form>
+      <div class="nutrition-heading">
+        <div class="drink-picture"><img width="290" height="290" alt=""></div>
+        <div>
+          <p class="nutrition-label">КБЖУ <span id="nutrition-volume"></span></p>
+          <h2 id="nutrition-title"></h2>
+        </div>
+      </div>
+      <dl class="nutrition-grid">
+        <div><dt>Калории</dt><dd><span data-nutrient></span> <small>ккал</small></dd></div>
+        <div><dt>Белки</dt><dd><span data-nutrient></span> <small>г</small></dd></div>
+        <div><dt>Жиры</dt><dd><span data-nutrient></span> <small>г</small></dd></div>
+        <div><dt>Углеводы</dt><dd><span data-nutrient></span> <small>г</small></dd></div>
+      </dl>
+      <p class="nutrition-note" id="nutrition-note">Ориентировочная пищевая ценность на порцию. Значения рассчитаны по примерному рецепту.</p>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#home" aria-label="Сакура, главная">
+        <svg aria-hidden="true"><use href="#icon-flower"/></svg>
+        <span>Сакура</span>
+      </a>
+      <div class="footer-meta">
+        <p>© Кофейня «Сакура»</p>
+        <button class="performance-switch" type="button" aria-pressed="false" hidden>
+          <span class="performance-track" aria-hidden="true"></span>
+          Облегчённый режим
+        </button>
+      </div>
+      <a class="back-to-top" href="#home">Наверх <svg aria-hidden="true"><use href="#icon-down"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>
